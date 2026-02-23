@@ -5,7 +5,7 @@ CFLAGS = -Wall -Wextra -std=c99
 # ディレクトリ設定
 SRCDIR = src
 OBJDIR = obj
-TARGET = todo-c
+TARGET = c-todo
 
 # ソースファイルとオブジェクトファイル
 SOURCES = $(SRCDIR)/main.c $(SRCDIR)/todo.c
