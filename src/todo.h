@@ -1,34 +1,22 @@
 #ifndef TODO_H
 #define TODO_H
 
+/**
+ * @brief TODO項目を表す構造体
+ */
 typedef struct {
-  int id;
-  char description[256];
-  int completed;
+  int id;                // ID
+  char description[256]; // 説明
+  int completed;         // 完了フラグ（0: 未完了、1: 完了）
 } Todo;
 
 /**
- * @brief 新しいTODOを作成する
- * @param description TODO説明
+ * @brief TODOのリスト（動的配列を管理）
  */
-void create_todo(const char *description);
-
-/**
- * @brief 完了していないTODOを一覧表示する
- */
-void list_todos(void);
-
-/**
- * @brief 指定したIDのTODOの説明を更新する
- * @param id TODO ID
- * @param description 新しい説明
- */
-void update_todo(int id, const char *description);
-
-/**
- * @brief 指定したIDのTODOを完了状態に変更する
- * @param id TODO ID
- */
-void done_todo(int id);
+typedef struct {
+  Todo *todos;  // ポインタ（動的配列）
+  int count;    // 現在のTODO数
+  int capacity; // 確保済みメモリの容量
+} TodoList;
 
 #endif

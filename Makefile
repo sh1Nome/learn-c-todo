@@ -9,7 +9,7 @@ TARGET = c-todo
 
 # ソースファイルとオブジェクトファイル
 # SOURCES: コンパイル対象のソースファイル一覧
-SOURCES = $(SRCDIR)/main.c $(SRCDIR)/todo.c $(SRCDIR)/file.c
+SOURCES = $(SRCDIR)/main.c $(SRCDIR)/todo.c $(SRCDIR)/file.c $(SRCDIR)/subcommands.c
 # OBJECTS: 置換規則で SOURCES を変換（src/xxx.c → obj/xxx.o）
 # 形式: $(変数:置換パターン=置換先)
 # $(SRCDIR)/%.c : マッチパターン（src/で始まり.cで終わる）
