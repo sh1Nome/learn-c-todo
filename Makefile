@@ -36,9 +36,9 @@ $(OBJDIR)/%.o: $(SRCDIR)/%.c
 	@mkdir -p $(OBJDIR)
 	$(CC) $(CFLAGS) -c -o $@ $<
 
-# ビルド産物をクリーン
+# ビルド産物と TODO の CSV をクリーン
 clean:
-	rm -rf $(OBJDIR) $(TARGET)
+	rm -rf $(OBJDIR) $(TARGET) ~/c-todo.csv
 
 # .PHONY: makeに「このターゲットはファイルではなくコマンド」と伝える
 .PHONY: all clean
