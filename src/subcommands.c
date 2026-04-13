@@ -32,7 +32,7 @@ void create_todo(const char *description) {
   save_todos(list);
   free_todos(list);
 
-  printf("TODOを作成しました（ID: %d）\n", next_id);
+  printf("Created TODO (ID: %d)\n", next_id);
 }
 
 /**
@@ -42,12 +42,12 @@ void list_todos(void) {
   TodoList list = load_todos();
 
   if (list.count == 0) {
-    printf("TODOはありません\n");
+    printf("No TODOs\n");
     free_todos(list);
     return;
   }
 
-  printf("=== 完了していないTODO ===\n");
+  printf("=== Incomplete TODOs ===\n");
   int found = 0;
   for (int i = 0; i < list.count; i++) {
     if (list.todos[i].completed == 0) {
@@ -57,7 +57,7 @@ void list_todos(void) {
   }
 
   if (!found) {
-    printf("完了していないTODOはありません\n");
+    printf("No incomplete TODOs\n");
   }
 
   free_todos(list);
@@ -83,9 +83,9 @@ void update_todo(int id, const char *description) {
 
   if (found) {
     save_todos(list);
-    printf("TODOを更新しました（ID: %d）\n", id);
+    printf("Updated TODO (ID: %d)\n", id);
   } else {
-    printf("エラー: ID %d のTODOが見つかりません\n", id);
+    printf("Error: TODO with ID %d not found\n", id);
   }
 
   free_todos(list);
@@ -109,9 +109,9 @@ void done_todo(int id) {
 
   if (found) {
     save_todos(list);
-    printf("TODOを完了しました（ID: %d）\n", id);
+    printf("Completed TODO (ID: %d)\n", id);
   } else {
-    printf("エラー: ID %d のTODOが見つかりません\n", id);
+    printf("Error: TODO with ID %d not found\n", id);
   }
 
   free_todos(list);
