@@ -9,6 +9,12 @@
  */
 static char *get_csv_path(void) {
   const char *home = getenv("HOME");
+  if (home == NULL) {
+    home = getenv("USERPROFILE");
+  }
+  if (home == NULL) {
+    home = ".";
+  }
   size_t len = strlen(home) + strlen("/c-todo.csv") + 1;
   char *path = (char *)malloc(len);
   snprintf(path, len, "%s/c-todo.csv", home);
